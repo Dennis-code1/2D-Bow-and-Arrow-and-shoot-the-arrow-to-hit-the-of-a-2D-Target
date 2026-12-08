@@ -5,29 +5,27 @@ import java.awt.event.*;
 public class ArcherySimulator extends JPanel implements ActionListener {
 
     // =====================================================
-    // <<< CHANGE THIS >>>
-    // Change this value to control where the arrow hits
+    // CHANGE ONLY THIS VALUE
     //
     // 250 = Bullseye
-    // 220 = Above center
-    // 280 = Below center
-    // 180 = High shot
-    // 330 = Low shot
+    // 220 = Slightly Above
+    // 180 = High Shot
+    // 280 = Slightly Below
+    // 320 = Low Shot
     // =====================================================
     private final int AIM_HEIGHT = 250;
 
-    // <<< CHANGE THIS >>>
-    // Arrow speed
+    // CHANGE THIS TO MAKE THE ARROW FASTER OR SLOWER
     private final int ARROW_SPEED = 8;
 
+    // Arrow always starts from the middle of the bow
     private int arrowX = 100;
-    private int arrowY = AIM_HEIGHT;
+    private int arrowY = 250;
 
     private final int targetX = 650;
     private final int targetY = 250;
 
     private boolean shooting = true;
-
     private String result = "";
 
     private Timer timer;
@@ -55,7 +53,7 @@ public class ArcherySimulator extends JPanel implements ActionListener {
         g.drawArc(50, 200, 50, 100, 270, 180);
         g.drawLine(75, 200, 75, 300);
 
-        // Target
+        // Target Rings
         g.setColor(Color.RED);
         g.fillOval(targetX - 60, targetY - 60, 120, 120);
 
@@ -71,26 +69,26 @@ public class ArcherySimulator extends JPanel implements ActionListener {
         g.setColor(Color.YELLOW);
         g.fillOval(targetX - 8, targetY - 8, 16, 16);
 
-        // Arrow shaft
+        // Arrow Shaft
         g.setColor(new Color(139, 69, 19));
         g.fillRect(arrowX, arrowY, 50, 4);
 
-        // Arrow head
+        // Arrow Head
         int[] xHead = {arrowX + 50, arrowX + 60, arrowX + 50};
         int[] yHead = {arrowY - 3, arrowY + 2, arrowY + 7};
         g.fillPolygon(xHead, yHead, 3);
 
-        // Arrow feathers
+        // Arrow Feathers
         g.setColor(Color.BLUE);
         g.fillPolygon(
                 new int[]{arrowX, arrowX - 10, arrowX},
                 new int[]{arrowY + 2, arrowY - 5, arrowY + 10},
                 3);
 
-        // Result text
+        // Result Message
         g.setColor(Color.BLACK);
         g.setFont(new Font("Arial", Font.BOLD, 24));
-        g.drawString(result, 250, 50);
+        g.drawString(result, 280, 50);
     }
 
     @Override
@@ -98,8 +96,17 @@ public class ArcherySimulator extends JPanel implements ActionListener {
 
         if (shooting) {
 
+            // Move Forward
             arrowX += ARROW_SPEED;
 
+            // Gradually move toward chosen target height
+            if (arrowY < AIM_HEIGHT) {
+                arrowY++;
+            } else if (arrowY > AIM_HEIGHT) {
+                arrowY--;
+            }
+
+            // Collision with Target
             if (arrowX + 60 >= targetX - 60) {
 
                 shooting = false;
@@ -131,13 +138,14 @@ public class ArcherySimulator extends JPanel implements ActionListener {
 
     public static void main(String[] args) {
 
-        JFrame frame = new JFrame("2D Archery Simulator");
+        JFrame frame = new JFrame("2D Bow and Arrow Archery Simulator");
 
         frame.add(new ArcherySimulator());
 
         frame.pack();
         frame.setLocationRelativeTo(null);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setResizable(false);
         frame.setVisible(true);
     }
 }
