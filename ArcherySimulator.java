@@ -19,8 +19,8 @@ public class ArcherySimulator extends JPanel implements ActionListener {
     private final int ARROW_SPEED = 8;
 
     // Arrow always starts from the middle of the bow
-    private int arrowX = 100;
-    private int arrowY = 250;
+    private int arrowX = 50;
+    private int arrowY = 150;
 
     private final int targetX = 650;
     private final int targetY = 250;
