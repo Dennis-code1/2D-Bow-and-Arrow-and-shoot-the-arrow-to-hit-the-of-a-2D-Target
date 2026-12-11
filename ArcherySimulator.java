@@ -8,10 +8,10 @@ public class ArcherySimulator extends JPanel
     // ====================================================
     // <<< CHANGE THIS >>>
     //
-    // true  = Automatic Demonstration Mode
+    // true  = Automatic Demonstration Mode( Coding it )
     // false = Keyboard Control Mode
     // =====================================================
-    private final boolean AUTO_MODE = false;
+    private final boolean AUTO_MODE = true;
 
     // =====================================================
     // <<< CHANGE THIS >>>
@@ -24,7 +24,7 @@ public class ArcherySimulator extends JPanel
     //
     // Only used when AUTO_MODE = true
     // =====================================================
-    private final String SHOT_TYPE = "ABOVE";
+    private final String SHOT_TYPE = "BULLSEYE";
 
     // =====================================================
     // <<< CHANGE THIS >>>
