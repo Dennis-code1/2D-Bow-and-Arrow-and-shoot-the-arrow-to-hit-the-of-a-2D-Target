@@ -24,7 +24,7 @@ public class ArcherySimulator extends JPanel
     //
     // Only used when AUTO_MODE = true
     // =====================================================
-    private final String SHOT_TYPE = "BULLSEYE";
+    private final String SHOT_TYPE = "SHORT";
 
     // =====================================================
     // <<< CHANGE THIS >>>
